@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerson Bello de Goes Filho — Lead Game Developer &amp; AI Pipeline Specialist</title>
+  <meta name="description" content="Professional Game Development Portfolio of Gerson Bello de Goes Filho. Lead Developer with 80+ shipped games, 2M+ downloads, Steam releases, and AI-driven game production pipelines." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Subtle Animated Background Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#overview" class="brand" data-tab-target="overview">
+        <img src="assets/images/profile.jpg" alt="Gerson Bello de Goes Filho" class="brand-avatar" />
+        <div class="brand-text">
+          <span class="brand-name">Gerson Bello</span>
+          <span class="brand-role" data-i18n="nav.brandRole">Lead Game Developer</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Portfolio sections">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="overview">
+          <i data-lucide="layout-dashboard" class="icon-sm"></i>
+          <span data-i18n="nav.overview">Overview</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="games">
+          <i data-lucide="gamepad-2" class="icon-sm"></i>
+          <span data-i18n="nav.projects">Projects</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="experience">
+          <i data-lucide="briefcase" class="icon-sm"></i>
+          <span data-i18n="nav.experience">Experience</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="skills">
+          <i data-lucide="cpu" class="icon-sm"></i>
+          <span data-i18n="nav.skills">Tools &amp; AI</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="contact">
+          <i data-lucide="mail" class="icon-sm"></i>
+          <span data-i18n="nav.contact">Contact</span>
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm" data-tab-target="contact">
+          <span class="status-dot"></span>
+          <span data-i18n="nav.hireCta">Hire / Contact</span>
+        </a>
+        <div class="lang-switcher" role="group" data-i18n-aria="nav.langAria" aria-label="Select language">
+          <button type="button" class="lang-btn active" data-lang-switch="en" aria-pressed="true" title="English">EN</button>
+          <button type="button" class="lang-btn" data-lang-switch="pt-BR" aria-pressed="false" title="Português (Brasil)">PT-BR</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="mobile-tab active" data-tab="overview"><i data-lucide="layout-dashboard" class="icon-sm"></i> <span data-i18n="nav.overview">Overview</span></button>
+    <button class="mobile-tab" data-tab="games"><i data-lucide="gamepad-2" class="icon-sm"></i> <span data-i18n="nav.projects">Projects</span></button>
+    <button class="mobile-tab" data-tab="experience"><i data-lucide="briefcase" class="icon-sm"></i> <span data-i18n="nav.experience">Experience</span></button>
+    <button class="mobile-tab" data-tab="skills"><i data-lucide="cpu" class="icon-sm"></i> <span data-i18n="nav.skills">Tools &amp; AI</span></button>
+    <button class="mobile-tab" data-tab="contact"><i data-lucide="mail" class="icon-sm"></i> <span data-i18n="nav.contact">Contact</span></button>
+  </div>
+
+  <main class="main-content">
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section class="tab-panel active" id="tab-overview" role="tabpanel">
+      <div class="container">
+        <div class="hero">
+          <div class="hero-content reveal">
+            <!-- Profile Photo + Single-Line Name -->
+            <div class="hero-identity">
+              <div class="hero-avatar-wrap">
+                <img src="assets/images/profile.jpg" alt="Gerson Bello de Goes Filho" class="hero-avatar" />
+                <span class="hero-avatar-status" data-i18n-title="hero.avatarStatus" title="Available for Roles"></span>
+              </div>
+              <div class="hero-identity-text">
+                <h1 class="hero-title">
+                  Gerson Bello de <span class="gradient-text">Goes Filho</span>
+                </h1>
+                <div class="hero-meta-strip">
+                  <span><i data-lucide="map-pin" class="icon-xs"></i> <span data-i18n="hero.metaLocation">Brazil (Remote Worldwide)</span></span>
+                  <span><i data-lucide="code-2" class="icon-xs"></i> <span data-i18n-html="hero.metaUnity">Unity &amp; C# Specialist</span></span>
+                  <span><i data-lucide="bot" class="icon-xs"></i> <span data-i18n="hero.metaAi">AI Game Pipelines</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <i data-lucide="sparkles" class="icon-xs"></i>
+              <span data-i18n-html="hero.eyebrow">Lead Game Developer &bull; Unity / C# &bull; AI Production Pipelines</span>
+            </div>
+
+            <p class="hero-subtitle" data-i18n-html="hero.subtitle">
+              Senior Game Developer &amp; Technical Lead with a proven track record of shipping
+              <strong>80+ commercial titles</strong> and <strong>2M+ downloads</strong> across Mobile, PC, Steam, and VR.
+              Combining deep Unity/C# engineering, scalable game architecture, and modern
+              <strong>AI agent pipelines</strong> (Claude, Gemini, GPT) to accelerate production from prototype to launch.
+            </p>
+            <div class="hero-cta">
+              <button class="btn btn-primary" data-tab-target="games">
+                <i data-lucide="gamepad-2" class="icon-sm"></i>
+                <span data-i18n="hero.ctaProjects">Explore All Projects</span>
+                <i data-lucide="arrow-right" class="icon-sm"></i>
+              </button>
+              <button class="btn btn-secondary" data-tab-target="skills">
+                <i data-lucide="wrench" class="icon-sm"></i>
+                <span data-i18n-html="hero.ctaSkills">Tools &amp; AI Stack</span>
+              </button>
+              <button class="btn btn-ghost" data-tab-target="experience">
+                <i data-lucide="briefcase" class="icon-sm"></i>
+                <span data-i18n="hero.ctaExperience">Experience</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Executive Highlights Card -->
+          <div class="hero-card reveal">
+            <div class="hero-card-header">
+              <span class="mono-label"><i data-lucide="bar-chart-3" class="icon-xs"></i> <span data-i18n="hero.profileLabel">EXECUTIVE PROFILE</span></span>
+              <span class="badge badge-success"><span class="status-dot"></span> <span data-i18n="hero.available">Available</span></span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-icon"><i data-lucide="rocket" class="icon-sm"></i></div>
+                <div class="stat-value">80+</div>
+                <div class="stat-label" data-i18n="hero.statGames">Shipped Games</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon"><i data-lucide="download" class="icon-sm"></i></div>
+                <div class="stat-value">2M+</div>
+                <div class="stat-label" data-i18n="hero.statDownloads">Total Downloads</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon"><i data-lucide="calendar-clock" class="icon-sm"></i></div>
+                <div class="stat-value" data-i18n="hero.statYearsVal">6+ yrs</div>
+                <div class="stat-label" data-i18n="hero.statYears">Industry Experience</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-icon"><i data-lucide="trophy" class="icon-sm"></i></div>
+                <div class="stat-value">2x</div>
+                <div class="stat-label" data-i18n-html="hero.statAwards">Fund &amp; Award Winner</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="publisher-strip">
+              <span class="mono-label"><i data-lucide="globe" class="icon-xs"></i> <span data-i18n-html="hero.shippedWith">SHIPPED WITH &amp; FEATURED ON</span></span>
+              <div class="publisher-tags">
+                <span><i data-lucide="monitor" class="icon-xs"></i> Steam</span>
+                <span><i data-lucide="smartphone" class="icon-xs"></i> Google Play Pass</span>
+                <span><i data-lucide="building-2" class="icon-xs"></i> YSO Corp</span>
+                <span><i data-lucide="building-2" class="icon-xs"></i> Moonee</span>
+                <span><i data-lucide="building-2" class="icon-xs"></i> BoomBit</span>
+                <span><i data-lucide="building-2" class="icon-xs"></i> Playcus</span>
+                <span><i data-lucide="award" class="icon-xs"></i> Gamescom Latam</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== CORE TOOLS & STACK STRIP ==================== -->
+        <div class="tools-showcase reveal" aria-label="Core tools and technologies">
+          <div class="tools-showcase-header">
+            <div class="tools-showcase-title">
+              <span class="mono-label"><i data-lucide="wrench" class="icon-xs"></i> <span data-i18n="toolkit.label">CORE TOOLKIT</span></span>
+              <span class="tools-showcase-sub" data-i18n-html="toolkit.sub">Daily engines, publishing pipelines &amp; AI workflows</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-tab-target="skills">
+              <span data-i18n-html="toolkit.cta">Full Tools &amp; AI Stack</span> <i data-lucide="arrow-right" class="icon-sm"></i>
+            </button>
+          </div>
+          <div class="tools-showcase-grid">
+            <div class="tool-chip">
+              <div class="tool-chip-icon"><img src="assets/images/icon-unity.png" alt="Unity" class="invert-dark" /></div>
+              <div class="tool-chip-text">
+                <strong>Unity</strong>
+                <span data-i18n="toolkit.unitySub">2D / 3D / Mobile / PC / VR</span>
+              </div>
+            </div>
+            <div class="tool-chip">
+              <div class="tool-chip-icon"><img src="assets/images/icon-csharp.png" alt="C#" /></div>
+              <div class="tool-chip-text">
+                <strong>C#</strong>
+                <span data-i18n="toolkit.csharpSub">Game Architecture</span>
+              </div>
+            </div>
+            <div class="tool-chip tool-chip-ai">
+              <div class="tool-chip-icon lucide-box"><i data-lucide="brain-circuit" class="icon-sm"></i></div>
+              <div class="tool-chip-text">
+                <strong>Claude, Gemini &amp; GPT</strong>
+                <span data-i18n="toolkit.aiAgentsSub">AI Coding Agents</span>
+              </div>
+            </div>
+            <div class="tool-chip tool-chip-ai">
+              <div class="tool-chip-icon lucide-box"><i data-lucide="sparkles" class="icon-sm"></i></div>
+              <div class="tool-chip-text">
+                <strong>Meshy AI &amp; Tripo</strong>
+                <span data-i18n-html="toolkit.gen3dSub">Generative 3D &amp; Audio</span>
+              </div>
+            </div>
+            <div class="tool-chip">
+              <div class="tool-chip-icon"><img src="assets/images/icon-github.png" alt="Git and GitHub" class="invert-dark" /></div>
+              <div class="tool-chip-text">
+                <strong>Git &amp; GitHub</strong>
+                <span data-i18n="toolkit.gitSub">Version Control</span>
+              </div>
+            </div>
+            <div class="tool-chip">
+              <div class="tool-chip-icon lucide-box"><i data-lucide="monitor" class="icon-sm"></i></div>
+              <div class="tool-chip-text">
+                <strong>Steamworks</strong>
+                <span data-i18n-html="toolkit.steamSub">PC Store &amp; Builds</span>
+              </div>
+            </div>
+            <div class="tool-chip">
+              <div class="tool-chip-icon"><img src="assets/images/icon-playconsole.png" alt="Google Play Console" /></div>
+              <div class="tool-chip-text">
+                <strong>Google Play Console</strong>
+                <span data-i18n-html="toolkit.playSub">Play Pass &amp; LiveOps</span>
+              </div>
+            </div>
+            <div class="tool-chip">
+              <div class="tool-chip-icon"><img src="assets/images/icon-xcode.png" alt="Xcode" /></div>
+              <div class="tool-chip-text">
+                <strong>Xcode &amp; Android Studio</strong>
+                <span data-i18n-html="toolkit.mobileSdkSub">iOS &amp; Android SDKs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== FEATURED PROJECT SPOTLIGHT ==================== -->
+        <div class="section-block reveal">
+          <div class="section-header">
+            <div>
+              <span class="mono-label"><i data-lucide="star" class="icon-xs"></i> <span data-i18n="spotlight.label">PROJECT SPOTLIGHT</span></span>
+              <h2 data-i18n="spotlight.heading">Featured Project</h2>
+            </div>
+            <div class="spotlight-switcher" id="spotlight-switcher" aria-label="Switch featured project">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+          <div class="spotlight-card" id="featured-spotlight">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Core Pillars -->
+        <div class="section-block reveal">
+          <div class="section-header">
+            <div>
+              <span class="mono-label"><i data-lucide="layers" class="icon-xs"></i> <span data-i18n="pillars.label">CORE COMPETENCIES</span></span>
+              <h2 data-i18n="pillars.heading">What I Bring to a Studio</h2>
+            </div>
+          </div>
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-icon">
+                <i data-lucide="layers" class="icon-md"></i>
+              </div>
+              <h3 data-i18n-html="pillars.p1Title">Architecture &amp; Leadership</h3>
+              <p data-i18n="pillars.p1Desc">Led development teams at 67 Bits across planning, reusable templates, core gameplay systems, performance optimization, analytics, and live scaling.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-icon">
+                <i data-lucide="gamepad-2" class="icon-md"></i>
+              </div>
+              <h3 data-i18n="pillars.p2Title">Cross-Platform Delivery</h3>
+              <p data-i18n="pillars.p2Desc">End-to-end shipping experience on Steam (PC), Google Play, Google Play Pass, iOS App Store, itch.io, and PC/VR animation tooling.</p>
+            </article>
+            <article class="pillar-card">
+              <div class="pillar-icon">
+                <i data-lucide="sparkles" class="icon-md"></i>
+              </div>
+              <h3 data-i18n="pillars.p3Title">AI-Driven Game Pipelines</h3>
+              <p data-i18n="pillars.p3Desc">Hands-on mastery of Claude, Gemini, GPT, autonomous coding agents, and Meshy AI to build rapid prototypes and full production workflows at 10x speed.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Highlighted Releases Grid -->
+        <div class="section-block reveal">
+          <div class="section-header">
+            <div>
+              <span class="mono-label"><i data-lucide="flame" class="icon-xs"></i> <span data-i18n="selected.label">HIGHLIGHTED RELEASES</span></span>
+              <h2 data-i18n="selected.heading">Selected Projects</h2>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-tab-target="games">
+              <span data-i18n-html="selected.viewAll">View All <span id="total-projects-label">16</span> Projects</span> <i data-lucide="arrow-right" class="icon-sm"></i>
+            </button>
+          </div>
+          <div class="featured-grid" id="featured-games-grid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GAMES SHOWCASE ==================== -->
+    <section class="tab-panel" id="tab-games" role="tabpanel">
+      <div class="container">
+        <div class="page-header reveal">
+          <span class="mono-label"><i data-lucide="gamepad-2" class="icon-xs"></i> <span data-i18n="gamesPage.label">PORTFOLIO SHOWCASE</span></span>
+          <h1 data-i18n-html="gamesPage.heading">Shipped Games &amp; Projects</h1>
+          <p data-i18n="gamesPage.desc">Commercial mobile hits, Steam releases, award-winning indies, VR animation tools, and AI-accelerated prototypes. Click any project to inspect full details, screenshots, and gameplay.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter games by category">
+          <button class="filter-btn active" data-filter="all">
+            <i data-lucide="grid-2x2" class="icon-xs"></i> <span data-i18n="gamesPage.filterAll">All Projects</span> <span class="count">16</span>
+          </button>
+          <button class="filter-btn" data-filter="steam">
+            <i data-lucide="monitor" class="icon-xs"></i> <span data-i18n-html="gamesPage.filterSteam">Steam &amp; PC</span> <span class="count">4</span>
+          </button>
+          <button class="filter-btn" data-filter="mobile">
+            <i data-lucide="smartphone" class="icon-xs"></i> <span data-i18n="gamesPage.filterMobile">Mobile Hits</span> <span class="count">12</span>
+          </button>
+          <button class="filter-btn" data-filter="67bits">
+            <i data-lucide="layers" class="icon-xs"></i> <span data-i18n="gamesPage.filter67bits">67 Bits Trailers</span> <span class="count">8</span>
+          </button>
+          <button class="filter-btn" data-filter="award">
+            <i data-lucide="trophy" class="icon-xs"></i> <span data-i18n="gamesPage.filterAward">Award Winners</span> <span class="count">2</span>
+          </button>
+          <button class="filter-btn" data-filter="ai-vr">
+            <i data-lucide="sparkles" class="icon-xs"></i> <span data-i18n-html="gamesPage.filterAiVr">AI &amp; VR Tech</span> <span class="count">2</span>
+          </button>
+        </div>
+
+        <div class="games-grid" id="games-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EXPERIENCE & EDUCATION ==================== -->
+    <section class="tab-panel" id="tab-experience" role="tabpanel">
+      <div class="container">
+        <div class="page-header reveal">
+          <span class="mono-label"><i data-lucide="briefcase" class="icon-xs"></i> <span data-i18n="experience.label">CAREER TRACK RECORD</span></span>
+          <h1 data-i18n-html="experience.heading">Work Experience &amp; Education</h1>
+          <p data-i18n="experience.desc">Over 6 years of software and game development experience, from Full Stack engineering and VR animation tooling to leading multi-title game production.</p>
+        </div>
+
+        <div class="experience-layout">
+          <div class="timeline-col reveal">
+            <h2 class="col-title"><i data-lucide="building-2" class="icon-sm"></i> <span data-i18n="experience.profTitle">Professional Experience</span></h2>
+            <div class="timeline">
+              <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card timeline-card-selectable" data-experience-id="cozy-castle" role="button" tabindex="0" aria-expanded="false">
+                  <div class="timeline-top">
+                    <div class="company-heading">
+                      <div class="company-logo-box dark-logo">
+                        <img src="assets/images/cover-cozy-castle.png" alt="Cozy Castle logo" style="object-fit: cover;" />
+                      </div>
+                      <div>
+                        <h3 data-i18n-html="experience.job1Role">Game Developer &amp; Vibe Coder</h3>
+                        <div class="company">Cozy Castle</div>
+                      </div>
+                    </div>
+                    <span class="date-pill"><i data-lucide="calendar" class="icon-xs"></i> <span data-i18n-html="experience.job1Date">Mar – Dec 2026 &bull; 10m</span></span>
+                  </div>
+                  <p class="timeline-desc" data-i18n-html="experience.job1Desc">
+                    Participated across all areas of <strong>Cozy Castle</strong>, contributing to development, art, sound, testing, marketing, and more throughout production.
+                  </p>
+                  <ul class="timeline-highlights">
+                    <li data-i18n-html="experience.job1H1">Contributed across the project using AI-assisted workflows with <strong>Claude</strong>, <strong>Tripo</strong>, <strong>GPT</strong>, and <strong>Suno</strong>.</li>
+                    <li data-i18n-html="experience.job1H2">Participated in gameplay programming, 3D art generation, audio/music, QA testing, marketing, and the Steam release.</li>
+                  </ul>
+                  <div class="timeline-card-footer">
+                    <span class="exp-proj-badge"><i data-lucide="gamepad-2" class="icon-xs"></i> <span class="exp-proj-count">1 related project</span></span>
+                    <span class="exp-toggle-hint"><span class="exp-toggle-label">View related projects</span> <i data-lucide="chevron-down" class="icon-xs exp-chevron"></i></span>
+                  </div>
+                  <div class="exp-projects-drawer" hidden></div>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card timeline-card-selectable" data-experience-id="67-bits" role="button" tabindex="0" aria-expanded="false">
+                  <div class="timeline-top">
+                    <div class="company-heading">
+                      <div class="company-logo-box">
+                        <img src="assets/images/logo-67bits.png" alt="67 Bits logo" />
+                      </div>
+                      <div>
+                        <h3 data-i18n="experience.job2Role">Lead Developer</h3>
+                        <div class="company">67 Bits</div>
+                      </div>
+                    </div>
+                    <span class="date-pill"><i data-lucide="calendar" class="icon-xs"></i> <span data-i18n-html="experience.job2Date">2023 – 2026 &bull; 3y 2m</span></span>
+                  </div>
+                  <p class="timeline-desc" data-i18n="experience.job2Desc">
+                    Led end-to-end game production across planning, team management, core systems architecture, reusable templates, performance optimization, game scaling, and analytics.
+                  </p>
+                  <ul class="timeline-highlights">
+                    <li data-i18n-html="experience.job2H1">Shipped <strong>80+ games</strong> with over <strong>2M+ combined downloads</strong>.</li>
+                    <li data-i18n-html="experience.job2H2">Delivered titles for major publishers including <strong>YSO Corp, Moonee, BoomBit, Playcus, and Google Play Pass</strong>.</li>
+                    <li data-i18n="experience.job2H3">Architected scalable templates and production pipelines to accelerate studio output while maintaining quality.</li>
+                  </ul>
+                  <div class="timeline-card-footer">
+                    <span class="exp-proj-badge"><i data-lucide="gamepad-2" class="icon-xs"></i> <span class="exp-proj-count">12 related projects</span></span>
+                    <span class="exp-toggle-hint"><span class="exp-toggle-label">View related projects</span> <i data-lucide="chevron-down" class="icon-xs exp-chevron"></i></span>
+                  </div>
+                  <div class="exp-projects-drawer" hidden></div>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card timeline-card-selectable" data-experience-id="avataris" role="button" tabindex="0" aria-expanded="false">
+                  <div class="timeline-top">
+                    <div class="company-heading">
+                      <div class="company-logo-box dark-logo">
+                        <img src="assets/images/logo-avataris.png" alt="Avataris logo" />
+                      </div>
+                      <div>
+                        <h3 data-i18n="experience.job3Role">QA / Technical Developer</h3>
+                        <div class="company">Avataris</div>
+                      </div>
+                    </div>
+                    <span class="date-pill"><i data-lucide="calendar" class="icon-xs"></i> <span data-i18n-html="experience.job3Date">2022 – 2023 &bull; 1y 3m</span></span>
+                  </div>
+                  <p class="timeline-desc" data-i18n="experience.job3Desc">
+                    Owned quality assurance testing and technical tool development for PC/VR Digital Humans animation pipelines.
+                  </p>
+                  <ul class="timeline-highlights">
+                    <li data-i18n="experience.job3H1">Designed and executed quality tests, directing a team of animators based on QA findings.</li>
+                    <li data-i18n="experience.job3H2">Assisted in building internal animation tools, providing technical feedback and guiding the team toward milestone goals.</li>
+                  </ul>
+                  <div class="timeline-card-footer">
+                    <span class="exp-proj-badge"><i data-lucide="gamepad-2" class="icon-xs"></i> <span class="exp-proj-count">1 related project</span></span>
+                    <span class="exp-toggle-hint"><span class="exp-toggle-label">View related projects</span> <i data-lucide="chevron-down" class="icon-xs exp-chevron"></i></span>
+                  </div>
+                  <div class="exp-projects-drawer" hidden></div>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card timeline-card-selectable" data-experience-id="employer" role="button" tabindex="0" aria-expanded="false">
+                  <div class="timeline-top">
+                    <div class="company-heading">
+                      <div class="company-logo-box">
+                        <img src="assets/images/logo-employer.png" alt="Employer logo" />
+                      </div>
+                      <div>
+                        <h3 data-i18n="experience.job4Role">Full Stack Developer</h3>
+                        <div class="company">
+                          <a href="https://employer.com.br/" target="_blank" rel="noopener noreferrer" class="company-link">
+                            Employer <i data-lucide="external-link" class="icon-xs"></i>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="date-pill"><i data-lucide="calendar" class="icon-xs"></i> <span data-i18n-html="experience.job4Date">2019 – 2020 &bull; 7m</span></span>
+                  </div>
+                  <p class="timeline-desc" data-i18n="experience.job4Desc">
+                    Maintained and improved production web and backend systems, focusing on reliability and data integrity.
+                  </p>
+                  <ul class="timeline-highlights">
+                    <li data-i18n="experience.job4H1">Resolved critical bugs, delivered system improvements, and managed relational databases.</li>
+                  </ul>
+                  <div class="timeline-card-footer">
+                    <span class="exp-proj-badge"><i data-lucide="server" class="icon-xs"></i> <span class="exp-proj-count">Internal systems</span></span>
+                    <span class="exp-toggle-hint"><span class="exp-toggle-label">View related projects</span> <i data-lucide="chevron-down" class="icon-xs exp-chevron"></i></span>
+                  </div>
+                  <div class="exp-projects-drawer" hidden></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="side-col reveal">
+            <h2 class="col-title"><i data-lucide="graduation-cap" class="icon-sm"></i> <span data-i18n-html="experience.eduTitle">Education &amp; Recognition</span></h2>
+            <article class="info-card">
+              <span class="mono-label"><i data-lucide="book-open" class="icon-xs"></i> <span data-i18n="experience.degreeLabel">DEGREE</span></span>
+              <div class="edu-logo-banner">
+                <img src="assets/images/logo-up.png" alt="Universidade Positivo logo" />
+              </div>
+              <h3 data-i18n="experience.degreeTitle">Game Development</h3>
+              <div class="company">Universidade Positivo</div>
+              <span class="date-pill"><i data-lucide="calendar" class="icon-xs"></i> <span data-i18n-html="experience.degreeDate">2017 – 2019 &bull; 2y 6m</span></span>
+              <p data-i18n-html="experience.degreeDesc">Comprehensive training in game programming, design, planning, and production using <strong>Unity, Unreal Engine, and Construct</strong>.</p>
+            </article>
+
+            <article class="info-card award-card">
+              <span class="mono-label"><i data-lucide="trophy" class="icon-xs"></i> <span data-i18n-html="experience.awardsLabel">AWARDS &amp; GRANTS</span></span>
+              <div class="award-list">
+                <div class="award-row">
+                  <div class="award-icon"><i data-lucide="trophy" class="icon-sm"></i></div>
+                  <div>
+                    <h4>Google Play Indie Games Fund 2023</h4>
+                    <p data-i18n-html="experience.award1Desc">Winner — <em>My Zombie World</em> (Lead Developer)</p>
+                  </div>
+                </div>
+                <div class="award-row">
+                  <div class="award-icon"><i data-lucide="trophy" class="icon-sm"></i></div>
+                  <div>
+                    <h4>Rio Filme Game Fund</h4>
+                    <p data-i18n-html="experience.award2Desc">Winner — <em>Kain Cobra</em> (Lead Developer)</p>
+                  </div>
+                </div>
+                <div class="award-row">
+                  <div class="award-icon"><i data-lucide="star" class="icon-sm"></i></div>
+                  <div>
+                    <h4>Gamescom Latam 2024 — Panorama Brasil</h4>
+                    <p data-i18n-html="experience.award3Desc">Official Selection — <em>Kain Cobra</em></p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SOFTWARE & AI ==================== -->
+    <section class="tab-panel" id="tab-skills" role="tabpanel">
+      <div class="container">
+        <div class="page-header reveal">
+          <span class="mono-label"><i data-lucide="cpu" class="icon-xs"></i> <span data-i18n="skills.label">TECHNICAL EXPERTISE</span></span>
+          <h1 data-i18n-html="skills.heading">Software, Engines &amp; AI Pipelines</h1>
+          <p data-i18n="skills.desc">Production-tested fluency across game engines, mobile &amp; PC publishing toolchains, and cutting-edge AI agent workflows.</p>
+        </div>
+
+        <div class="skills-categories reveal">
+          <!-- Category 1: Game Engines & Core Dev -->
+          <div class="skill-group-card">
+            <div class="skill-group-header">
+              <span class="skill-tag"><i data-lucide="code-2" class="icon-xs"></i> <span data-i18n-html="skills.cat1Tag">01 / ENGINES &amp; CODE</span></span>
+              <h3 data-i18n-html="skills.cat1Title">Game Engines &amp; Programming</h3>
+            </div>
+            <div class="skill-bars">
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-label-with-icon">
+                    <img src="assets/images/icon-unity.png" alt="Unity" class="tool-img-icon invert-dark" />
+                    Unity (2D / 3D / Mobile / PC / VR)
+                  </span>
+                  <span class="mono-pct" data-i18n="skills.levelExpert">Expert</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 96%"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-label-with-icon">
+                    <img src="assets/images/icon-csharp.png" alt="C#" class="tool-img-icon" />
+                    <span data-i18n-html="skills.csharpLabel">C# &amp; Game Architecture</span>
+                  </span>
+                  <span class="mono-pct" data-i18n="skills.levelExpert">Expert</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 95%"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-label-with-icon">
+                    <i data-lucide="box" class="icon-sm skill-lucide"></i>
+                    Unreal Engine
+                  </span>
+                  <span class="mono-pct" data-i18n="skills.levelProficient">Proficient</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 75%"></div></div>
+              </div>
+              <div class="skill-row">
+                <div class="skill-meta">
+                  <span class="skill-label-with-icon">
+                    <i data-lucide="blocks" class="icon-sm skill-lucide"></i>
+                    Construct
+                  </span>
+                  <span class="mono-pct" data-i18n="skills.levelProficient">Proficient</span>
+                </div>
+                <div class="skill-track"><div class="skill-fill" style="--level: 80%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Publishing, Build & DevOps -->
+          <div class="skill-group-card">
+            <div class="skill-group-header">
+              <span class="skill-tag"><i data-lucide="wrench" class="icon-xs"></i> <span data-i18n-html="skills.cat2Tag">02 / PLATFORMS &amp; TOOLS</span></span>
+              <h3 data-i18n-html="skills.cat2Title">Build, Publishing &amp; Workflow</h3>
+            </div>
+            <div class="tool-pills-grid">
+              <div class="tool-pill">
+                <div class="tool-pill-icon"><img src="assets/images/icon-github.png" alt="Git / GitHub" class="invert-dark" /></div>
+                <div>
+                  <strong>Git &amp; GitHub</strong>
+                  <span data-i18n-html="skills.gitDesc">Version Control &amp; Team Workflows</span>
+                </div>
+              </div>
+              <div class="tool-pill">
+                <div class="tool-pill-icon"><img src="assets/images/icon-xcode.png" alt="Xcode" /></div>
+                <div>
+                  <strong>Xcode</strong>
+                  <span data-i18n-html="skills.xcodeDesc">iOS Builds, Signing &amp; App Store</span>
+                </div>
+              </div>
+              <div class="tool-pill">
+                <div class="tool-pill-icon"><img src="assets/images/icon-androidstudio.png" alt="Android Studio" /></div>
+                <div>
+                  <strong>Android Studio</strong>
+                  <span data-i18n-html="skills.androidDesc">SDKs, Profiling &amp; APK/AAB</span>
+                </div>
+              </div>
+              <div class="tool-pill">
+                <div class="tool-pill-icon"><img src="assets/images/icon-playconsole.png" alt="Google Play Console" /></div>
+                <div>
+                  <strong>Google Play Console</strong>
+                  <span data-i18n-html="skills.playDesc">LiveOps, Play Pass &amp; Releases</span>
+                </div>
+              </div>
+              <div class="tool-pill">
+                <div class="tool-pill-icon lucide-box"><i data-lucide="monitor" class="icon-md"></i></div>
+                <div>
+                  <strong>Steamworks</strong>
+                  <span data-i18n-html="skills.steamDesc">PC Publishing &amp; Store Pipelines</span>
+                </div>
+              </div>
+              <div class="tool-pill">
+                <div class="tool-pill-icon lucide-box"><i data-lucide="activity" class="icon-md"></i></div>
+                <div>
+                  <strong data-i18n-html="skills.analyticsTitle">Analytics &amp; Profiling</strong>
+                  <span data-i18n-html="skills.analyticsDesc">Telemetry, Scaling &amp; Optimization</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: AI Agents & Production Pipelines -->
+          <div class="skill-group-card skill-group-featured">
+            <div class="skill-group-header">
+              <span class="skill-tag skill-tag-ai"><i data-lucide="sparkles" class="icon-xs"></i> <span data-i18n-html="skills.cat3Tag">03 / AI AGENTS &amp; AUTOMATION</span></span>
+              <h3 data-i18n-html="skills.cat3Title">AI Models, Agents &amp; Production Pipelines</h3>
+              <p class="skill-group-desc" data-i18n-html="skills.cat3Desc">
+                Experienced in integrating modern LLMs, autonomous coding agents, and generative 3D tools directly into real game development pipelines — turning concepts into playable prototypes in days and accelerating full Steam &amp; mobile production.
+              </p>
+            </div>
+            <div class="ai-grid">
+              <div class="ai-card">
+                <div class="ai-card-icon"><i data-lucide="brain-circuit" class="icon-md"></i></div>
+                <div class="ai-card-title">Claude (Anthropic)</div>
+                <p data-i18n-html="skills.claudeDesc">Architecture planning, C# / Unity system generation, refactoring, and agentic coding workflows (Claude Code &amp; MCP integrations).</p>
+              </div>
+              <div class="ai-card">
+                <div class="ai-card-icon"><i data-lucide="sparkles" class="icon-md"></i></div>
+                <div class="ai-card-title">Gemini (Google)</div>
+                <p data-i18n="skills.geminiDesc">Multimodal reasoning, design iteration, documentation, and agentic IDE workflows for rapid feature delivery.</p>
+              </div>
+              <div class="ai-card">
+                <div class="ai-card-icon"><i data-lucide="terminal" class="icon-md"></i></div>
+                <div class="ai-card-title">GPT (OpenAI)</div>
+                <p data-i18n-html="skills.gptDesc">Prototyping, shader/tool scripting, narrative &amp; quest design assistance, and automated QA test generation.</p>
+              </div>
+              <div class="ai-card">
+                <div class="ai-card-icon"><i data-lucide="workflow" class="icon-md"></i></div>
+                <div class="ai-card-title" data-i18n-html="skills.agentsTitle">AI Agents &amp; Meshy AI</div>
+                <p data-i18n-html="skills.agentsDesc">Orchestrating multi-agent coding tools, Meshy AI (3D asset generation), and custom prompts to ship faster — proven on <strong>Cozy Castle</strong> (Steam).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CONTACT ==================== -->
+    <section class="tab-panel" id="tab-contact" role="tabpanel">
+      <div class="container">
+        <div class="contact-wrapper reveal">
+          <div class="contact-card">
+            <div class="contact-header-row">
+              <img src="assets/images/profile.jpg" alt="Gerson Bello de Goes Filho" class="contact-avatar" />
+              <div>
+                <span class="mono-label"><i data-lucide="send" class="icon-xs"></i> <span data-i18n="contact.label">LET'S WORK TOGETHER</span></span>
+                <h1 data-i18n="contact.heading">Get in Touch</h1>
+              </div>
+            </div>
+            <p class="contact-lead" data-i18n-html="contact.lead">
+              Looking for a <strong>Lead Game Developer</strong>, <strong>Senior Unity/C# Engineer</strong>, or someone who can bridge traditional game production with <strong>modern AI agent pipelines</strong>? Let's talk.
+            </p>
+
+            <div class="contact-box">
+              <div class="contact-email-row">
+                <div>
+                  <span class="mono-label"><i data-lucide="mail" class="icon-xs"></i> <span data-i18n="contact.emailLabel">DIRECT EMAIL</span></span>
+                  <div class="email-address" id="email-text">gersonbellodegoes@gmail.com</div>
+                </div>
+                <div class="contact-buttons">
+                  <button class="btn btn-secondary btn-sm" id="copy-email-btn">
+                    <i data-lucide="copy" class="icon-xs"></i> <span data-i18n="contact.copyBtn">Copy Email</span>
+                  </button>
+                  <a href="mailto:gersonbellodegoes@gmail.com?subject=Game%20Development%20Opportunity" class="btn btn-primary btn-sm">
+                    <i data-lucide="send" class="icon-xs"></i> <span data-i18n="contact.sendBtn">Send Email</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-meta-grid">
+              <div class="contact-meta-item">
+                <span class="mono-label"><i data-lucide="briefcase" class="icon-xs"></i> <span data-i18n="contact.openToLabel">OPEN TO</span></span>
+                <p data-i18n="contact.openToDesc">Full-Time Roles, Lead / Senior Unity Dev, Technical Consulting, AI-Assisted Game Production</p>
+              </div>
+              <div class="contact-meta-item">
+                <span class="mono-label"><i data-lucide="external-link" class="icon-xs"></i> <span data-i18n="contact.steamLabel">FEATURED STEAM PAGE</span></span>
+                <p><a href="https://store.steampowered.com/app/4369440/Dungeon_Chess/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n-html="contact.steamLink">Dungeon Chess on Steam &nearr;</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="project-modal-backdrop"></div>
+    <div class="project-modal-content">
+      <div class="project-modal-header">
+        <div>
+          <span class="mono-label" id="pm-platform">PLATFORM</span>
+          <h3 id="pm-title">Project Title</h3>
+        </div>
+        <button class="modal-close-btn" id="pm-close-btn" aria-label="Close project details">&times;</button>
+      </div>
+      <div class="project-modal-body" id="pm-body">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="video-modal" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="video-modal-backdrop" id="video-modal-backdrop"></div>
+    <div class="video-modal-content">
+      <div class="video-modal-header">
+        <div>
+          <span class="mono-label" id="modal-game-platform">GAMEPLAY VIDEO</span>
+          <h3 id="modal-game-title">Project Title</h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <a id="modal-youtube-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+            <i data-lucide="external-link" class="icon-xs"></i> <span data-i18n="cards.openYoutube">Open on YouTube</span>
+          </a>
+          <button class="modal-close-btn" id="modal-close-btn" aria-label="Close video">&times;</button>
+        </div>
+      </div>
+      <div class="video-frame-wrap">
+        <iframe
+          id="modal-youtube-frame"
+          src=""
+          title="Game video player"
+          frameborder="0"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <div class="video-file-fallback" id="modal-video-fallback" hidden>
+          <img id="modal-fallback-thumb" src="" alt="Video thumbnail" class="video-fallback-thumb" />
+          <div class="video-fallback-overlay">
+            <a id="modal-fallback-play" href="#" target="_blank" rel="noopener noreferrer" class="video-fallback-play-btn" aria-label="Watch on YouTube">
+              <i data-lucide="play" class="icon-md"></i>
+              <span>Watch on YouTube</span>
+            </a>
+            <p class="video-fallback-note">
+              YouTube blocks embedded playback when opened directly from a local <code>file://</code> path. Serve via <code>http://localhost</code> or a web host to play inline.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p data-i18n-html="footer.copyright">&copy; 2026 Gerson Bello de Goes Filho. Built for professional game industry opportunities.</p>
+      <div class="footer-links">
+        <button class="footer-link" data-tab-target="overview" data-i18n="nav.overview">Overview</button>
+        <button class="footer-link" data-tab-target="games" data-i18n="nav.projects">Projects</button>
+        <button class="footer-link" data-tab-target="experience" data-i18n="nav.experience">Experience</button>
+        <button class="footer-link" data-tab-target="skills" data-i18n="nav.skills">Tools &amp; AI</button>
+        <a class="footer-link" href="mailto:gersonbellodegoes@gmail.com" data-i18n="footer.email">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
