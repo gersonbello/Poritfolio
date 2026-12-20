@@ -3,28 +3,29 @@
    ========================================================================== */
 
 :root {
-  --bg: #080b10;
-  --bg-elevated: #0f141e;
-  --bg-card: rgba(17, 23, 35, 0.78);
-  --bg-card-hover: rgba(23, 31, 48, 0.92);
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(56, 189, 248, 0.35);
+  --bg: #05070c;
+  --bg-elevated: #0b0f19;
+  --bg-card: rgba(13, 18, 30, 0.72);
+  --bg-card-hover: rgba(19, 26, 42, 0.9);
+  --border: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(56, 189, 248, 0.42);
 
-  --text: #f1f5f9;
+  --text: #f8fafc;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
 
   --accent: #38bdf8;
   --accent-2: #818cf8;
-  --gold: #f59e0b;
+  --accent-3: #c084fc;
+  --gold: #fbbf24;
   --success: #34d399;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
 
-  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
-  --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after {
@@ -2708,4 +2709,286 @@ button {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   AWWWARDS-INSPIRED VISUAL ELEVATION (Bento Glass, Specular Borders, Motion)
+   ========================================================================== */
+
+/* Architectural dot-grid & atmospheric radial mesh */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 90% 105%, rgba(129, 140, 248, 0.12), transparent 65%),
+    radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 35%, #000 55%, transparent 100%);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+/* Ambient Glows — softer, more atmospheric */
+.bg-glow-1 {
+  width: 640px;
+  height: 640px;
+  opacity: 0.14;
+  animation: glowDrift 18s ease-in-out infinite alternate;
+}
+
+.bg-glow-2 {
+  width: 580px;
+  height: 580px;
+  opacity: 0.13;
+  animation: glowDrift 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes glowDrift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(36px, 24px) scale(1.08); }
+}
+
+/* Floating Glass Navbar */
+.navbar {
+  background: rgba(5, 7, 12, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(5, 7, 12, 0.88);
+  border-bottom-color: rgba(56, 189, 248, 0.18);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.nav-tabs {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.nav-tab.active {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  box-shadow: 0 4px 16px rgba(248, 250, 252, 0.18);
+}
+
+/* Gradient Title with subtle animated sheen */
+.gradient-text {
+  background: linear-gradient(110deg, #38bdf8 0%, #818cf8 45%, #c084fc 75%, #38bdf8 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientFlow 8s linear infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* Hero Avatar Ring Glow */
+.hero-avatar-wrap {
+  position: relative;
+}
+
+.hero-avatar {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.4), 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Specular Top-Edge Bento Surface + Mouse-Tracking Spotlight */
+.hero-card,
+.tools-showcase,
+.pillar-card,
+.game-card,
+.timeline-card,
+.info-card,
+.skill-group-card,
+.ai-card,
+.contact-card,
+.spotlight-card {
+  position: relative;
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.hero-card::after,
+.pillar-card::after,
+.game-card::after,
+.timeline-card::after,
+.skill-group-card::after,
+.ai-card::after,
+.tool-chip::after,
+.contact-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.12),
+    rgba(129, 140, 248, 0.05) 40%,
+    transparent 70%
+  );
+  z-index: 1;
+}
+
+.hero-card:hover::after,
+.pillar-card:hover::after,
+.game-card:hover::after,
+.timeline-card:hover::after,
+.skill-group-card:hover::after,
+.ai-card:hover::after,
+.tool-chip:hover::after,
+.contact-card:hover::after {
+  opacity: 1;
+}
+
+/* Ensure card content sits cleanly above spotlight layer */
+.hero-card > *,
+.pillar-card > *,
+.timeline-card > *,
+.skill-group-card > *,
+.ai-card > *,
+.tool-chip > *,
+.contact-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Elevated Primary Button with Sheen */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  box-shadow:
+    0 10px 30px rgba(56, 189, 248, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+}
+
+.btn-primary:hover::before {
+  left: 140%;
+}
+
+/* Stat Items — Crisp Bento Polish */
+.stat-item {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.stat-value {
+  background: linear-gradient(180deg, #ffffff 20%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Spotlight Card — Cinematic Framing */
+.spotlight-card {
+  border-color: rgba(56, 189, 248, 0.24);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.spotlight-card:hover {
+  border-color: rgba(56, 189, 248, 0.48);
+}
+
+/* Game Cards — Gallery Polish */
+.game-card {
+  background: linear-gradient(180deg, rgba(16, 22, 36, 0.82) 0%, rgba(10, 14, 24, 0.92) 100%);
+}
+
+.game-card:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.65),
+    0 0 32px rgba(56, 189, 248, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Skill Bars — Animated Glow */
+.skill-fill {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+}
+
+.skill-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-100%);
+  animation: skillShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes skillShimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+/* Scroll-Reveal Motion */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bg-glow-1,
+  .bg-glow-2,
+  .gradient-text,
+  .skill-fill::after {
+    animation: none;
+  }
 }

@@ -1297,6 +1297,62 @@ function initExperienceSelector() {
   renderExperienceProjects();
 }
 
+// ==================== VISUAL POLISH (SPOTLIGHT, REVEAL, NAVBAR) ====================
+function initCardSpotlight() {
+  const selector =
+    '.hero-card, .pillar-card, .game-card, .timeline-card, .skill-group-card, .ai-card, .tool-chip, .contact-card';
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest(selector);
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  });
+}
+
+function initScrollReveal() {
+  const revealEls = document.querySelectorAll('.reveal');
+  if (!revealEls.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+  );
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Ensure elements in newly activated tabs reveal cleanly
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-tab], [data-tab-target]')) {
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.tab-panel.active .reveal').forEach(el => {
+          el.classList.add('is-visible');
+        });
+      });
+    }
+  });
+}
+
+function initNavbarScroll() {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+  const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+}
+
 // ==================== INIT ====================
 document.addEventListener('DOMContentLoaded', () => {
   if (window.I18N) {
@@ -1311,6 +1367,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initExperienceSelector();
   initCopyEmail();
   initCanvas();
+  initCardSpotlight();
+  initScrollReveal();
+  initNavbarScroll();
   refreshIcons();
 
   window.addEventListener('languageChanged', () => {
