@@ -116,8 +116,12 @@ const GAMES = [
     ],
     prototypeNote:
       'The gameplay video and final gallery screenshot preserve the original 1-week prototype test that kicked off Cozy Castle before it evolved into the full Steam, Android & iOS release.',
-    videoId: 'n5x9esaqOX4',
-    videoLabel: 'Watch 1-Week Prototype Test',
+    videoId: 'DeOLDEoipVA',
+    videoLabel: 'Watch Official Trailer',
+    videos: [
+      { id: 'DeOLDEoipVA', label: 'Watch Official Trailer' },
+      { id: 'n5x9esaqOX4', label: 'Watch 1-Week Prototype Test' }
+    ],
     steamUrl: 'https://store.steampowered.com/app/5204090/Cozy_Castle/',
     androidUrl: 'https://play.google.com/store/apps/details?id=app.cozycastle.android',
     iosUrl: 'https://apps.apple.com/app/cozy-castle/id6736734566',
@@ -793,16 +797,23 @@ function initProjectModal() {
     platformEl.textContent = `${game.platform}  •  ${game.year}`;
 
     const gallery = game.gallery && game.gallery.length ? game.gallery : [game.cover];
-    const hasGallery = gallery.length > 1 || Boolean(game.videoId);
-    const videoLabel = game.videoLabel || tr('cards.watchVideo');
-    const videoThumbHtml = game.videoId
-      ? `
-            <button class="pm-thumb-btn pm-thumb-video" data-pm-video="${game.videoId}" data-pm-title="${game.title}" aria-label="${videoLabel}" title="${videoLabel}">
-              <img src="https://img.youtube.com/vi/${game.videoId}/hqdefault.jpg" alt="${game.title} gameplay video" />
+    const videoList =
+      game.videos && game.videos.length
+        ? game.videos
+        : game.videoId
+          ? [{ id: game.videoId, label: game.videoLabel || tr('cards.watchVideo') }]
+          : [];
+    const hasGallery = gallery.length > 1 || videoList.length > 0;
+    const videoThumbsHtml = videoList
+      .map(
+        v => `
+            <button class="pm-thumb-btn pm-thumb-video" data-pm-video="${v.id}" data-pm-title="${game.title}" aria-label="${v.label}" title="${v.label}">
+              <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.label}" />
               <span class="pm-thumb-play" aria-hidden="true"><i data-lucide="play" class="icon-xs"></i></span>
             </button>
           `
-      : '';
+      )
+      .join('');
     const galleryThumbsHtml = hasGallery
       ? `
         <div class="pm-gallery-thumbs">
@@ -815,7 +826,7 @@ function initProjectModal() {
           `
             )
             .join('')}
-          ${videoThumbHtml}
+          ${videoThumbsHtml}
         </div>
       `
       : '';

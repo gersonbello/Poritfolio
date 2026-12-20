@@ -449,7 +449,11 @@ const TRANSLATIONS = {
         ],
         prototypeNote:
           'O vídeo de gameplay e a última captura da galeria preservam o teste de protótipo original de 1 semana que deu início ao Cozy Castle antes de evoluir para o lançamento completo na Steam, Android e iOS.',
-        videoLabel: 'Ver Teste de Protótipo (1 Semana)',
+        videoLabel: 'Ver Trailer Oficial',
+        videos: [
+          { id: 'DeOLDEoipVA', label: 'Ver Trailer Oficial' },
+          { id: 'n5x9esaqOX4', label: 'Ver Teste de Protótipo (1 Semana)' }
+        ],
         badgeText: 'STEAM · ANDROID · IOS'
       },
       'island-scavenger': {
@@ -713,6 +717,7 @@ function getLocalizedGame(game) {
     highlights: overrides.highlights || game.highlights,
     prototypeNote: overrides.prototypeNote !== undefined ? overrides.prototypeNote : game.prototypeNote,
     videoLabel: overrides.videoLabel || game.videoLabel,
+    videos: overrides.videos || game.videos,
     awards: overrides.awards || game.awards,
     badge: overrides.badgeText ? { ...game.badge, text: overrides.badgeText } : game.badge
   };
