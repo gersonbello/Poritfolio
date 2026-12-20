@@ -792,11 +792,21 @@ function initProjectModal() {
     titleEl.textContent = game.title;
     platformEl.textContent = `${game.platform}  •  ${game.year}`;
 
-    const hasGallery = game.gallery && game.gallery.length > 1;
+    const gallery = game.gallery && game.gallery.length ? game.gallery : [game.cover];
+    const hasGallery = gallery.length > 1 || Boolean(game.videoId);
+    const videoLabel = game.videoLabel || tr('cards.watchVideo');
+    const videoThumbHtml = game.videoId
+      ? `
+            <button class="pm-thumb-btn pm-thumb-video" data-pm-video="${game.videoId}" data-pm-title="${game.title}" aria-label="${videoLabel}" title="${videoLabel}">
+              <img src="https://img.youtube.com/vi/${game.videoId}/hqdefault.jpg" alt="${game.title} gameplay video" />
+              <span class="pm-thumb-play" aria-hidden="true"><i data-lucide="play" class="icon-xs"></i></span>
+            </button>
+          `
+      : '';
     const galleryThumbsHtml = hasGallery
       ? `
         <div class="pm-gallery-thumbs">
-          ${game.gallery
+          ${gallery
             .map(
               (src, idx) => `
             <button class="pm-thumb-btn ${idx === 0 ? 'active' : ''}" data-pm-img="${src}" aria-label="View screenshot ${idx + 1}">
@@ -805,6 +815,7 @@ function initProjectModal() {
           `
             )
             .join('')}
+          ${videoThumbHtml}
         </div>
       `
       : '';
@@ -818,12 +829,6 @@ function initProjectModal() {
           </div>
         </div>
       `
-      : '';
-
-    const videoBtn = game.videoId
-      ? `<button class="btn btn-secondary" data-video-id="${game.videoId}" data-game-title="${game.title}" data-game-platform="${game.platform}">
-           <i data-lucide="play-circle" class="icon-sm"></i> ${game.videoLabel || tr('cards.watchVideo')}
-         </button>`
       : '';
 
     const storeBtns = renderStoreButtons(game, 'modal');
@@ -885,7 +890,6 @@ function initProjectModal() {
 
       <div class="pm-actions">
         ${storeBtns}
-        ${videoBtn}
         <button class="btn btn-ghost" id="pm-footer-close">${tr('cards.close')}</button>
       </div>
     `;
@@ -901,7 +905,19 @@ function initProjectModal() {
 
   openProjectModalGlobal = openProjectModal;
 
+  function clearProjectHeroVideo() {
+    const heroMedia = bodyEl.querySelector('.pm-hero-media');
+    if (!heroMedia) return;
+    const existingVideo = heroMedia.querySelector('#pm-main-video, .pm-video-fallback');
+    if (existingVideo) existingVideo.remove();
+    const mainImg = heroMedia.querySelector('#pm-main-img');
+    const badges = heroMedia.querySelector('.media-badges');
+    if (mainImg) mainImg.hidden = false;
+    if (badges) badges.hidden = false;
+  }
+
   function closeProjectModal() {
+    clearProjectHeroVideo();
     activeProjectModalId = null;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
@@ -909,9 +925,53 @@ function initProjectModal() {
   }
 
   document.addEventListener('click', e => {
+    // Handle gallery video thumbnail inside project modal
+    const videoThumbBtn = e.target.closest('[data-pm-video]');
+    if (videoThumbBtn) {
+      const heroMedia = bodyEl.querySelector('.pm-hero-media');
+      if (heroMedia) {
+        clearProjectHeroVideo();
+        const videoId = videoThumbBtn.dataset.pmVideo;
+        const gameTitle = videoThumbBtn.dataset.pmTitle || '';
+        const mainImg = heroMedia.querySelector('#pm-main-img');
+        const badges = heroMedia.querySelector('.media-badges');
+        if (mainImg) mainImg.hidden = true;
+        if (badges) badges.hidden = true;
+
+        if (window.location.protocol === 'file:') {
+          const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+          const fallback = document.createElement('a');
+          fallback.className = 'pm-video-fallback';
+          fallback.href = watchUrl;
+          fallback.target = '_blank';
+          fallback.rel = 'noopener noreferrer';
+          fallback.innerHTML = `
+            <img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="${gameTitle} gameplay video" />
+            <span class="pm-video-fallback-btn"><i data-lucide="play" class="icon-md"></i></span>
+          `;
+          heroMedia.appendChild(fallback);
+          refreshIcons();
+        } else {
+          const iframe = document.createElement('iframe');
+          iframe.id = 'pm-main-video';
+          iframe.className = 'pm-main-video';
+          iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+          iframe.title = `${gameTitle} gameplay video`;
+          iframe.frameBorder = '0';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          heroMedia.appendChild(iframe);
+        }
+      }
+      bodyEl.querySelectorAll('.pm-thumb-btn').forEach(b => b.classList.remove('active'));
+      videoThumbBtn.classList.add('active');
+      return;
+    }
+
     // Handle gallery thumbnail switch inside project modal
     const thumbBtn = e.target.closest('[data-pm-img]');
     if (thumbBtn) {
+      clearProjectHeroVideo();
       const mainImg = document.getElementById('pm-main-img');
       if (mainImg) mainImg.src = thumbBtn.dataset.pmImg;
       bodyEl.querySelectorAll('.pm-thumb-btn').forEach(b => b.classList.remove('active'));

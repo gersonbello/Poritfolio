@@ -2476,6 +2476,68 @@ button {
   display: block;
 }
 
+.pm-thumb-video {
+  position: relative;
+}
+
+.pm-thumb-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 11, 16, 0.45);
+  color: #fff;
+  transition: var(--transition);
+}
+
+.pm-thumb-play svg {
+  width: 22px;
+  height: 22px;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-sizing: content-box;
+}
+
+.pm-thumb-video:hover .pm-thumb-play,
+.pm-thumb-video.active .pm-thumb-play {
+  background: rgba(8, 11, 16, 0.25);
+}
+
+.pm-main-video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.pm-video-fallback {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pm-video-fallback-btn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 11, 16, 0.4);
+  color: #fff;
+}
+
+.pm-video-fallback-btn svg {
+  width: 32px;
+  height: 32px;
+  padding: 16px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-sizing: content-box;
+}
+
 .pm-meta-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
