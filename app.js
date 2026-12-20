@@ -168,7 +168,7 @@ const GAMES = [
   },
   {
     id: 'dungeon-chess',
-    title: 'Dungeon Chess (WIP)',
+    title: 'Dungeon Chess',
     platform: 'PC — Steam (Early 2027)',
     metric: 'Steam Page Live',
     year: '2025 – 2027',
