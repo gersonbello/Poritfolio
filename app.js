@@ -1144,6 +1144,21 @@ function initVideoModal() {
   });
 }
 
+// ==================== SEND EMAIL ====================
+function initSendEmail() {
+  const btn = document.querySelector('a[href^="mailto:"].btn-primary');
+  if (!btn) return;
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+    const mailtoUrl = btn.getAttribute('href');
+    // window.open is more reliable than <a href> for mailto across browsers/OS
+    const opened = window.open(mailtoUrl, '_self');
+    if (!opened) {
+      window.location.href = mailtoUrl;
+    }
+  });
+}
+
 // ==================== COPY EMAIL ====================
 function initCopyEmail() {
   const btn = document.getElementById('copy-email-btn');
@@ -1425,6 +1440,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectModal();
   initVideoModal();
   initExperienceSelector();
+  initSendEmail();
   initCopyEmail();
   initCanvas();
   initCardSpotlight();
