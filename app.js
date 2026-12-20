@@ -910,10 +910,6 @@ function initProjectModal() {
     if (!heroMedia) return;
     const existingVideo = heroMedia.querySelector('#pm-main-video, .pm-video-fallback');
     if (existingVideo) existingVideo.remove();
-    const mainImg = heroMedia.querySelector('#pm-main-img');
-    const badges = heroMedia.querySelector('.media-badges');
-    if (mainImg) mainImg.hidden = false;
-    if (badges) badges.hidden = false;
   }
 
   function closeProjectModal() {
@@ -933,10 +929,6 @@ function initProjectModal() {
         clearProjectHeroVideo();
         const videoId = videoThumbBtn.dataset.pmVideo;
         const gameTitle = videoThumbBtn.dataset.pmTitle || '';
-        const mainImg = heroMedia.querySelector('#pm-main-img');
-        const badges = heroMedia.querySelector('.media-badges');
-        if (mainImg) mainImg.hidden = true;
-        if (badges) badges.hidden = true;
 
         if (window.location.protocol === 'file:') {
           const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;

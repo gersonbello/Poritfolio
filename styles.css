@@ -2433,7 +2433,9 @@ button {
 
 .pm-hero-media {
   position: relative;
-  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 9/16 aspect ratio */
   border-radius: var(--radius-md);
   overflow: hidden;
   background: #080b10;
@@ -2441,6 +2443,8 @@ button {
 }
 
 .pm-hero-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -2506,6 +2510,8 @@ button {
 }
 
 .pm-main-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
@@ -2513,7 +2519,8 @@ button {
 }
 
 .pm-video-fallback {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
