@@ -123,7 +123,7 @@ const GAMES = [
       { id: 'n5x9esaqOX4', label: 'Watch 1-Week Prototype Test' }
     ],
     steamUrl: 'https://store.steampowered.com/app/5204090/Cozy_Castle/',
-    androidUrl: 'https://play.google.com/store/apps/details?id=app.cozycastle.android',
+    androidUrl: 'https://play.google.com/store/apps/details?id=com.cozycastle.cozycastle',
     iosUrl: 'https://apps.apple.com/app/cozy-castle/id6736734566',
     aiMade: true,
     experienceId: 'cozy-castle',
@@ -1147,6 +1147,61 @@ function initVideoModal() {
   });
 }
 
+// ==================== EMAIL CHOOSER MODAL ====================
+function initEmailModal() {
+  const modal = document.getElementById('email-modal');
+  const backdrop = document.getElementById('email-modal-backdrop');
+  const closeBtn = document.getElementById('email-modal-close-btn');
+  const copyBtn = document.getElementById('email-modal-copy-btn');
+  const copyLabel = document.getElementById('email-modal-copy-label');
+  const copyCheck = document.getElementById('email-modal-copy-check');
+  const email = 'gersonbellodegoes@gmail.com';
+  if (!modal) return;
+
+  function openModal() {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    refreshIcons();
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-open-email-modal]');
+    if (trigger) {
+      e.preventDefault();
+      openModal();
+    }
+  });
+
+  if (backdrop) backdrop.addEventListener('click', closeModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  if (copyBtn && copyLabel) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        copyLabel.textContent = tr('contact.copiedBtn');
+        if (copyCheck) copyCheck.style.opacity = '1';
+        setTimeout(() => {
+          copyLabel.textContent = tr('contact.modalCopy');
+          if (copyCheck) copyCheck.style.opacity = '0';
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+}
+
 // ==================== COPY EMAIL ====================
 function initCopyEmail() {
   const btn = document.getElementById('copy-email-btn');
@@ -1428,6 +1483,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectModal();
   initVideoModal();
   initExperienceSelector();
+  initEmailModal();
   initCopyEmail();
   initCanvas();
   initCardSpotlight();

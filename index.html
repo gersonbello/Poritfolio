@@ -704,9 +704,9 @@
                   <button class="btn btn-secondary btn-sm" id="copy-email-btn">
                     <i data-lucide="copy" class="icon-xs"></i> <span data-i18n="contact.copyBtn">Copy Email</span>
                   </button>
-                  <a href="mailto:gersonbellodegoes@gmail.com?subject=Game%20Development%20Opportunity" class="btn btn-primary btn-sm">
+                  <button type="button" class="btn btn-primary btn-sm" id="send-email-btn" data-open-email-modal>
                     <i data-lucide="send" class="icon-xs"></i> <span data-i18n="contact.sendBtn">Send Email</span>
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
@@ -786,6 +786,60 @@
     </div>
   </div>
 
+  <!-- Email Chooser Modal -->
+  <div class="email-modal" id="email-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
+    <div class="modal-backdrop" id="email-modal-backdrop"></div>
+    <div class="email-modal-content">
+      <div class="project-modal-header">
+        <div>
+          <span class="mono-label" data-i18n="contact.modalLabel">SEND EMAIL</span>
+          <h3 id="email-modal-title" data-i18n="contact.modalTitle">Choose an email option</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="email-modal-close-btn" aria-label="Close email options">&times;</button>
+      </div>
+      <div class="email-modal-body">
+        <div class="email-modal-address">
+          <i data-lucide="mail" class="icon-xs"></i>
+          <span>gersonbellodegoes@gmail.com</span>
+        </div>
+        <div class="email-option-list">
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=gersonbellodegoes@gmail.com&amp;su=Game%20Development%20Opportunity" target="_blank" rel="noopener noreferrer" class="email-option-btn">
+            <span class="email-option-icon"><i data-lucide="mail" class="icon-sm"></i></span>
+            <span class="email-option-text">
+              <strong data-i18n="contact.modalGmail">Open in Gmail</strong>
+              <small data-i18n="contact.modalGmailSub">Compose in Gmail web</small>
+            </span>
+            <i data-lucide="external-link" class="icon-xs email-option-arrow"></i>
+          </a>
+          <a href="https://outlook.live.com/mail/0/deeplink/compose?to=gersonbellodegoes@gmail.com&amp;subject=Game%20Development%20Opportunity" target="_blank" rel="noopener noreferrer" class="email-option-btn">
+            <span class="email-option-icon"><i data-lucide="inbox" class="icon-sm"></i></span>
+            <span class="email-option-text">
+              <strong data-i18n="contact.modalOutlook">Open in Outlook</strong>
+              <small data-i18n="contact.modalOutlookSub">Compose in Outlook web</small>
+            </span>
+            <i data-lucide="external-link" class="icon-xs email-option-arrow"></i>
+          </a>
+          <a href="mailto:gersonbellodegoes@gmail.com?subject=Game%20Development%20Opportunity" class="email-option-btn">
+            <span class="email-option-icon"><i data-lucide="send" class="icon-sm"></i></span>
+            <span class="email-option-text">
+              <strong data-i18n="contact.modalDefault">Default Mail App</strong>
+              <small data-i18n="contact.modalDefaultSub">Open your system mail client</small>
+            </span>
+            <i data-lucide="arrow-up-right" class="icon-xs email-option-arrow"></i>
+          </a>
+          <button type="button" class="email-option-btn" id="email-modal-copy-btn">
+            <span class="email-option-icon"><i data-lucide="copy" class="icon-sm"></i></span>
+            <span class="email-option-text">
+              <strong id="email-modal-copy-label" data-i18n="contact.modalCopy">Copy Email Address</strong>
+              <small data-i18n="contact.modalCopySub">Copy to clipboard</small>
+            </span>
+            <i data-lucide="check" class="icon-xs email-option-arrow" id="email-modal-copy-check" style="opacity:0;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -795,7 +849,7 @@
         <button class="footer-link" data-tab-target="games" data-i18n="nav.projects">Projects</button>
         <button class="footer-link" data-tab-target="experience" data-i18n="nav.experience">Experience</button>
         <button class="footer-link" data-tab-target="skills" data-i18n="nav.skills">Tools &amp; AI</button>
-        <a class="footer-link" href="mailto:gersonbellodegoes@gmail.com" data-i18n="footer.email">Email</a>
+        <button type="button" class="footer-link" data-open-email-modal data-i18n="footer.email">Email</button>
       </div>
     </div>
   </footer>
